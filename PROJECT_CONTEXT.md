@@ -95,3 +95,15 @@ These are **plans**, not claims of implemented functionality.
 3. Commit only the approved changes plus this context document; push and confirm Vercel Production is **Ready**.
 4. Optionally tag the verified release `v8.2.1` (if unused).
 5. Next session: establish the Castle of Knowledge interior art direction and build the first new room, with both companions.
+
+## Επόμενες εργασίες μετά την v8.5.0
+
+- Κάθετος προσανατολισμός μέχρι και την επιλογή avatar.
+- Οριζόντιος προσανατολισμός μετά την επιλογή avatar.
+- Αντικατάσταση του Robo Cadet.
+- Αισθητική βελτίωση των μαγικών πυλών.
+- Προσθήκη μουσικής και ηχητικών εφέ.
+- Δυνατότητα σίγασης.
+- Πρόσθετες βελτιώσεις.
+- Συνολικός λειτουργικός έλεγχος.
+

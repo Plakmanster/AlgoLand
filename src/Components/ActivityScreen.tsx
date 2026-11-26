@@ -128,7 +128,7 @@ export default function ActivityScreen({ avatarId, onBack, onComplete }: Props) 
     <main className="workshop">
       <div className="workshop__room">
         <header className="workshop__header">
-          <button className="workshop__back" type="button" onClick={onBack}>← Μαγική Αυλή</button>
+          <button className="workshop__back" type="button" onClick={onBack}>🏰 ← Μαγική Αυλή</button>
           <div className="workshop__heading">
             <span className="workshop__eyebrow">Κάστρο της Γνώσης</span>
             <h1>⚙️ Εργαστήριο Γρίφων</h1>
@@ -142,7 +142,7 @@ export default function ActivityScreen({ avatarId, onBack, onComplete }: Props) 
           <aside className="workshop__companions" aria-label="Οι βοηθοί σου">
             <div className="workshop__companion">
               <img src="/assets/AlgoBot.png" alt="AlgoBot" />
-              <p><strong>AlgoBot</strong>Βάλε τις εντολές στη σωστή σειρά!</p>
+              <p><strong>AlgoBot</strong>Σύρε τις κάρτες στη σωστή σειρά!</p>
             </div>
             {avatar && <div className="workshop__companion">
               <img src={avatar.image} alt={avatar.name} />
@@ -197,11 +197,14 @@ export default function ActivityScreen({ avatarId, onBack, onComplete }: Props) 
                 </section>
               )}
               {!(solved[missionIndex] && !rewardAcknowledged[missionIndex]) && (<>
+              <div className="workshop__mission-intro">
               <div className="workshop__mission-icon" aria-hidden="true">{mission.icon}</div>
               <h2>{mission.title}</h2>
               <p className="workshop__description">{mission.description}</p>
               <p className="workshop__instruction">Σύρε τις κάρτες και βάλε τις εντολές στη σωστή σειρά.</p>
+              </div>
 
+              <div className="workshop__ordering">
               <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
                 <SortableContext items={steps} strategy={verticalListSortingStrategy}>
                   <ol className="workshop__steps">
@@ -211,7 +214,9 @@ export default function ActivityScreen({ avatarId, onBack, onComplete }: Props) 
                   </ol>
                 </SortableContext>
               </DndContext>
+              </div>
 
+              <div className="workshop__controls">
               {showHint && <p className="workshop__hint">💡 {mission.hint}</p>}
               <div className="workshop__feedback" role="status" aria-live="polite">
                 {feedback === "wrong" && "🫧 Κάτι μπερδεύτηκε! Δοκίμασε ξανά — μπορείς να τα καταφέρεις!"}
@@ -226,9 +231,9 @@ export default function ActivityScreen({ avatarId, onBack, onComplete }: Props) 
                 </>}
 
               </div>
+              </div>
               </>)}
             </div>
-            <div className="workshop__wood-front" aria-hidden="true"><span>⚙</span></div>
           </section>
         </div>
       </div>

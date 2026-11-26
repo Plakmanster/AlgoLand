@@ -17,6 +17,7 @@ export default function App() {
   const [avatarId, setAvatarId] = useState<AvatarId | null>(null);
   console.log("Selected AlgoLand avatar:", avatarId);
   const [score, setScore] = useState<number | null>(null);
+  const [completedAt, setCompletedAt] = useState<Date | null>(null);
 
   // Reset the viewport whenever the application changes screens.
   useLayoutEffect(() => {
@@ -50,6 +51,7 @@ export default function App() {
         onContinue={(id) => {
           setAvatarId(id);
           setScore(null);
+          setCompletedAt(null);
           setScreen("home");
         }}
       />
@@ -71,11 +73,18 @@ export default function App() {
   }
 
   if (screen === "quiz") {
-    return withRotateNotice(<QuizScreen avatarId={avatarId} onBack={() => setScreen("home")} onFinish={(s) => { setScore(s); setScreen("results"); }} />);
+    return withRotateNotice(<QuizScreen avatarId={avatarId} onBack={() => setScreen("home")} onFinish={(s) => { setScore(s); setCompletedAt(new Date()); setScreen("results"); }} />);
   }
 
   if (screen === "results") {
-    return withRotateNotice(<ResultsScreen score={score} onRestart={() => setScreen("home")} />);
+    return withRotateNotice(<ResultsScreen
+      score={score}
+      studentName={studentName}
+      avatarId={avatarId}
+      completedAt={completedAt}
+      onRestart={() => setScreen("home")}
+      onQuiz={() => setScreen("quiz")}
+    />);
   }
 
   return withRotateNotice(

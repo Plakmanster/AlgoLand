@@ -22,6 +22,17 @@ const avatars: Record<AvatarId, { name: string; image: string }> = {
   "wizard-of-logic": { name: "Wizard of Logic", image: "/assets/avatars/WizardOfLogic.png" },
 };
 
+function CourtyardCloud({ name, children }: { name: string; children: string }) {
+  return (
+    <div className="castle-courtyard-cloud">
+      <svg viewBox="0 0 200 112" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M121 17 Q146 12 145 2 Q165 10 160 22 C185 15 199 34 191 53 C204 73 188 99 162 97 C144 112 116 111 100 103 C78 113 55 110 42 100 C17 104 2 86 10 68 C-2 47 12 23 38 25 C56 9 81 12 97 20 Q109 12 121 17 Z" fill="#fff8e8" stroke="#432454" strokeWidth="3" strokeLinejoin="round" />
+      </svg>
+      <div><strong>{name}</strong><span>{children}</span></div>
+    </div>
+  );
+}
+
 export default function HomeScreen(props: Props) {
   const avatar = props.avatarId ? avatars[props.avatarId] : null;
   const gates = [
@@ -33,6 +44,8 @@ export default function HomeScreen(props: Props) {
   return (
     <main className="castle-courtyard">
       <div className="castle-courtyard-scene">
+        <div className="castle-courtyard-art-floor" aria-hidden="true" />
+        <h1 className="castle-courtyard-compact-title">⚜ Κάστρο της Γνώσης <span>AlgoLand</span></h1>
         <div className="castle-courtyard-greeting" aria-live="polite">
           <strong>Καλώς ήρθες{props.studentName.trim() ? `, ${props.studentName.trim()}` : ""}!</strong>
           <span>Διάλεξε μια μαγική πύλη για την επόμενη περιπέτειά σου.</span>
@@ -51,11 +64,11 @@ export default function HomeScreen(props: Props) {
         <div className="castle-courtyard-companions">
           <div className="castle-courtyard-companion castle-courtyard-companion--bot">
             <img src="/assets/AlgoBot.png" alt="AlgoBot" />
-            <p><strong>AlgoBot</strong>Ποια πύλη θα εξερευνήσουμε σήμερα;</p>
+            <CourtyardCloud name="AlgoBot">Ποια πύλη διαλέγεις;</CourtyardCloud>
           </div>
           {avatar && <div className="castle-courtyard-companion castle-courtyard-companion--avatar">
             <img src={avatar.image} alt={avatar.name} />
-            <p><strong>{avatar.name}</strong>Είμαι έτοιμος για περιπέτεια!</p>
+            <CourtyardCloud name={avatar.name}>Είμαι έτοιμος για περιπέτεια!</CourtyardCloud>
           </div>}
         </div>
         <nav className="castle-courtyard-bottom-nav" aria-label="Πλοήγηση Μαγικής Αυλής">

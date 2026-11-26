@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { AvatarId } from "./AvatarCard";
 import "./TheoryScreen.css";
 
@@ -25,23 +25,48 @@ const chapters = [
   { title: "Έτοιμοι για αποστολή!", icon: "🚀" },
 ];
 
+function LibraryCloud({ name, children }: { name: string; children: string }) {
+  return (
+    <div className="castle-library-guide-message">
+      <svg viewBox="0 0 200 112" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M121 17 Q146 12 145 2 Q165 10 160 22 C185 15 199 34 191 53 C204 73 188 99 162 97 C144 112 116 111 100 103 C78 113 55 110 42 100 C17 104 2 86 10 68 C-2 47 12 23 38 25 C56 9 81 12 97 20 Q109 12 121 17 Z" fill="#fff8e8" stroke="#432454" strokeWidth="3" strokeLinejoin="round" />
+      </svg>
+      <div><strong>{name}</strong><p>{children}</p></div>
+    </div>
+  );
+}
+
 export default function TheoryScreen({ avatarId, onBack, onNext }: Props) {
   const [bookOpen, setBookOpen] = useState(false);
   const [chapter, setChapter] = useState(0);
+  const [hasOverflow, setHasOverflow] = useState(false);
+  const spreadRef = useRef<HTMLDivElement>(null);
   const companion = avatarId ? companions[avatarId] : null;
 
-  return (
-    <main className="castle-library">
-      <div className="castle-library-scene">
-        <div className="castle-library-topbar">
-          <button type="button" className="castle-library-back" onClick={bookOpen ? () => setBookOpen(false) : onBack}>
-            ← {bookOpen ? "Στη βιβλιοθήκη" : "Στο αρχικό μενού"}
-          </button>
-          <span className="castle-library-location">🏰 Κάστρο της Γνώσης · Μαγική Βιβλιοθήκη</span>
-        </div>
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [bookOpen, chapter]);
 
+  useLayoutEffect(() => {
+    const spread = spreadRef.current;
+    if (!bookOpen || !spread) return;
+    const measure = () => setHasOverflow(spread.scrollHeight > spread.clientHeight + 2);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(spread);
+    Array.from(spread.children).forEach((leaf) => observer.observe(leaf));
+    return () => observer.disconnect();
+  }, [bookOpen, chapter]);
+
+  return (
+    <main className={`castle-library${bookOpen ? " castle-library--open" : ""}`}>
+      <div className="castle-library-scene">
         {!bookOpen ? (
           <>
+            <div className="castle-library-topbar">
+              <button type="button" className="castle-library-back" onClick={onBack}>🏰 ← Μαγική Αυλή</button>
+              <span className="castle-library-location">Κάστρο της Γνώσης</span>
+            </div>
             <header className="castle-library-heading">
               <span>Κεφάλαιο 1</span>
               <h1>Η Μαγική Βιβλιοθήκη</h1>
@@ -54,13 +79,13 @@ export default function TheoryScreen({ avatarId, onBack, onNext }: Props) {
                 src="/assets/AlgoBot.png"
                 alt="Ο AlgoBot, ο οδηγός της Μαγικής Βιβλιοθήκης"
               />
-              <div className="castle-library-guide-message"><strong>AlgoBot</strong><p>Καλώς ήρθες! Πάτησε το λαμπερό βιβλίο για να ξεκινήσουμε.</p></div>
+              <LibraryCloud name="AlgoBot">Καλώς ήρθες! Πάτησε το λαμπερό βιβλίο για να ξεκινήσουμε.</LibraryCloud>
             </div>
 
             {companion && (
               <div className="castle-library-guide castle-library-guide--avatar">
                 <img src={companion.image} alt={companion.name} />
-                <div className="castle-library-guide-message"><strong>{companion.name}</strong><p>{companion.encouragement}</p></div>
+                <LibraryCloud name={companion.name}>{companion.encouragement}</LibraryCloud>
               </div>
             )}
 
@@ -83,7 +108,7 @@ export default function TheoryScreen({ avatarId, onBack, onNext }: Props) {
                 ))}
               </nav>
 
-              <div className="castle-library-spread" key={chapter}>
+              <div className="castle-library-spread" ref={spreadRef} key={chapter} tabIndex={0} role="region" aria-label="Σελίδες του κεφαλαίου">
                 <article className="castle-library-leaf castle-library-leaf--left">
                   <span className="castle-library-leaf-label">✦ Μαθαίνω</span>
                   {chapter === 0 && (
@@ -176,6 +201,7 @@ export default function TheoryScreen({ avatarId, onBack, onNext }: Props) {
 
               <div className="castle-library-lesson-footer">
                 <button type="button" className="castle-library-secondary" onClick={() => chapter === 0 ? setBookOpen(false) : setChapter(chapter - 1)}>← {chapter === 0 ? "Κλείσιμο βιβλίου" : "Προηγούμενη σελίδα"}</button>
+                <span className="castle-library-page-count" aria-live="polite">{chapter + 1} / {chapters.length}{hasOverflow && <small>Κύλησε για ανάγνωση ↕</small>}</span>
                 {chapter < chapters.length - 1 ? (
                   <button type="button" className="castle-library-primary" onClick={() => setChapter(chapter + 1)}>Επόμενη σελίδα →</button>
                 ) : (
