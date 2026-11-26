@@ -1,7 +1,7 @@
 import ProgressBar from "./ProgressBar";
 
 type Props = {
-  score: number;
+  score: number | null;
   onRestart: () => void;
 };
 
@@ -9,14 +9,14 @@ export default function ResultsScreen({
   score,
   onRestart,
 }: Props) {
-  let badge = "🥉 Beginner";
+  let badge = "🥉 Μαθητευόμενος Αλγορίθμων";
 
-  if (score === 2) {
-    badge = "🥈 Algorithm Explorer";
+  if (score !== null && score >= 6) {
+    badge = "🥈 Ιππότης Αλγορίθμων";
   }
 
-  if (score === 3) {
-    badge = "🥇 Junior Algorithm Expert";
+  if (score !== null && score >= 9) {
+    badge = "🥇 Μάστερ Αλγορίθμων";
   }
 
   return (
@@ -46,10 +46,10 @@ export default function ResultsScreen({
       >
         <ProgressBar progress={100} />
 
-        <h1>🏆 Συγχαρητήρια!</h1>
+        <h1>{score === null ? "🏆 Αίθουσα Επιτευγμάτων" : "🏆 Συγχαρητήρια!"}</h1>
 
         <h2>
-          Βαθμολογία: {score} / 3
+          {score === null ? "Δεν έχεις ολοκληρώσει ακόμη τις δοκιμασίες." : `Βαθμολογία: ${score} / 10`}
         </h2>
 
         <div
@@ -60,12 +60,10 @@ export default function ResultsScreen({
             marginTop: "25px",
           }}
         >
-          <h3>{badge}</h3>
+          <h3>{score === null ? "Οι δοκιμασίες σε περιμένουν!" : badge}</h3>
 
           <p>
-            Ολοκλήρωσες επιτυχώς το quiz
-            της εφαρμογής Learn Algorithms
-            Junior.
+            {score === null ? "Ολοκλήρωσε το Quiz για να αποκτήσεις την επιβράβευσή σου." : "Ολοκλήρωσες όλες τις δοκιμασίες του AlgoLand!"}
           </p>
         </div>
 
@@ -81,7 +79,7 @@ export default function ResultsScreen({
             cursor: "pointer",
           }}
         >
-          🔄 Ξεκίνα Ξανά
+          ← Επιστροφή στον χάρτη
         </button>
       </div>
     </div>
