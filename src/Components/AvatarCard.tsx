@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-export type AvatarId = 'explorer-max' | 'tech-nova' | 'robo-cadet' | 'wizard-of-logic';
+export type AvatarId = 'explorer-max' | 'tech-nova' | 'puzzle-luna' | 'wizard-of-logic';
 
 export interface AvatarOption {
   id: AvatarId;

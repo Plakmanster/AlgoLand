@@ -25,7 +25,7 @@ export default function App() {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   }, [screen]);
-  // Η υπάρχουσα προτροπή οριζόντιας προβολής αφορά τις επόμενες οθόνες.
+  // Η οριζόντια προβολή ζητείται μόνο μετά την επιβεβαίωση του avatar.
   const withRotateNotice = (content: React.ReactNode) => (
     <>
       {content}
@@ -44,7 +44,7 @@ export default function App() {
   }
 
   if (screen === "avatar") {
-    return withRotateNotice(
+    return (
       <AvatarSelectionScreen
         studentName={studentName}
         onBack={() => setScreen("welcome")}
@@ -59,7 +59,7 @@ export default function App() {
   }
 
   if (screen === "theory") {
-    return (
+    return withRotateNotice(
       <TheoryScreen
         avatarId={avatarId}
         onBack={() => setScreen("home")}

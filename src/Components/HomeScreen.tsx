@@ -18,7 +18,7 @@ type Props = {
 const avatars: Record<AvatarId, { name: string; image: string }> = {
   "explorer-max": { name: "Explorer Max", image: "/assets/avatars/ExplorerMax.png" },
   "tech-nova": { name: "Tech Nova", image: "/assets/avatars/TechNova.png" },
-  "robo-cadet": { name: "RoboCadet", image: "/assets/avatars/RoboCadet.png" },
+  "puzzle-luna": { name: "Puzzle Luna", image: "/assets/avatars/PuzzleLuna.png" },
   "wizard-of-logic": { name: "Wizard of Logic", image: "/assets/avatars/WizardOfLogic.png" },
 };
 

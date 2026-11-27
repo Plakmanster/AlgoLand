@@ -2,7 +2,7 @@ import type { AvatarId } from "./AvatarCard";
 
 export const avatarNames: Record<AvatarId, string> = {
   "explorer-max": "ExplorerMax", "tech-nova": "TechNova",
-  "robo-cadet": "RoboCadet", "wizard-of-logic": "WizardOfLogic",
+  "puzzle-luna": "PuzzleLuna", "wizard-of-logic": "WizardOfLogic",
 };
 
 export function awardFor(score: number | null) {

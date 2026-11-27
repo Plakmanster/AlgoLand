@@ -13,7 +13,7 @@ type Companion = { name: string; image: string; encouragement: string };
 const companions: Record<AvatarId, Companion> = {
   "explorer-max": { name: "Explorer Max", image: "/assets/avatars/ExplorerMax.png", encouragement: "Κάθε σπουδαία ανακάλυψη ξεκινά με ένα μικρό βήμα!" },
   "tech-nova": { name: "Tech Nova", image: "/assets/avatars/TechNova.png", encouragement: "Με σωστή σειρά, οι ιδέες μας γίνονται πράξη!" },
-  "robo-cadet": { name: "RoboCadet", image: "/assets/avatars/RoboCadet.png", encouragement: "Ας χρησιμοποιήσουμε τη λογική μας για να βρούμε τη λύση!" },
+  "puzzle-luna": { name: "Puzzle Luna", image: "/assets/avatars/PuzzleLuna.png", encouragement: "Κάθε γρίφος λύνεται αν συνδυάσουμε σωστά τα στοιχεία!" },
   "wizard-of-logic": { name: "Wizard of Logic", image: "/assets/avatars/WizardOfLogic.png", encouragement: "Η μαγεία αρχίζει όταν σκεφτόμαστε βήμα βήμα!" },
 };
 

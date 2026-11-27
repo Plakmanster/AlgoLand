@@ -16,7 +16,7 @@ const questions: Question[] = [
   { question: "🔍 Ο AlgoBot δεν πέτυχε τον στόχο του. Βάλε στη σειρά τα βήματα διόρθωσης.", answers: ["Δοκιμάζω ξανά τον αλγόριθμο.", "Διορθώνω το λάθος.", "Παρατηρώ ότι ο αλγόριθμος δεν πετυχαίνει τον στόχο του.", "Εντοπίζω το λάθος στις εντολές."], order: [2,3,1,0] },
   { question: "Τι χρειάζεται ένας καλός αλγόριθμος για να μας οδηγήσει στον στόχο μας;", answers: ["Σαφείς εντολές στη σωστή σειρά", "Πολλές τυχαίες εντολές", "Οπωσδήποτε έναν υπολογιστή", "Μόνο μία μαγική λέξη"], correct: 0 },
 ];
-const avatars: Record<AvatarId, string> = { "explorer-max": "ExplorerMax", "tech-nova": "TechNova", "robo-cadet": "RoboCadet", "wizard-of-logic": "WizardOfLogic" };
+const avatars: Record<AvatarId, string> = { "explorer-max": "ExplorerMax", "tech-nova": "TechNova", "puzzle-luna": "PuzzleLuna", "wizard-of-logic": "WizardOfLogic" };
 const botMessages = ["Σκέψου προσεκτικά!", "Διάβασε όλες τις επιλογές!", "Ένα βήμα τη φορά!", "Πάρε τον χρόνο σου!", "Συνέχισε έτσι!"];
 const avatarMessages = ["Μπορείς να τα καταφέρεις!", "Είμαστε μαζί σου!", "Πάμε δυνατά!", "Πίστεψε στον εαυτό σου!", "Η περιπέτεια συνεχίζεται!"];
 function CloudBubble({ children, mirrored = false }: { children: string; mirrored?: boolean }) {
