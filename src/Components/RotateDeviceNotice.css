@@ -1,60 +1,237 @@
-/* AlgoLand: portrait-phone rotation prompt. Hidden by default. */
-.algoland-rotate-notice { display: none; }
+/* Shared magical overlay; visibility follows the original orientation rules. */
+.algoland-rotate-notice {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 2147483647;
+  display: none;
+  padding: 20px 16px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at center, rgba(48, 23, 91, .50), rgba(23, 11, 49, .91)),
+    url('/assets/magical-courtyard-background.webp') center / cover no-repeat;
+  color: #fff8e7;
+  font-family: 'Poppins', system-ui, sans-serif;
+  text-align: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 
-/* No pointer: coarse requirement: Firefox responsive mode also works. */
+.algoland-rotate-notice__card {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(100%, 370px);
+  margin: auto;
+  box-sizing: border-box;
+  padding: 22px 20px 18px;
+  border: 3px solid #f4c76b;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(133, 76, 203, .65), transparent 60%),
+    linear-gradient(155deg, #492377, #261440 80%);
+  box-shadow: 0 0 0 2px #82502c, 0 0 0 5px rgba(255, 213, 122, .18),
+    0 16px 42px rgba(15, 7, 32, .68), inset 0 0 24px rgba(12, 5, 29, .35);
+}
+
+.algoland-rotate-notice__card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(255, 222, 150, .55);
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.algoland-rotate-notice__crest {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 2px solid #ffdf8c;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #b87b2d, #ffe2a0 45%, #a76724);
+  color: #4b246d;
+  font-size: 21px;
+  line-height: 1;
+  box-shadow: 0 2px 8px #20102f;
+}
+
+.algoland-rotate-notice__eyebrow {
+  color: #ffdfa0;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.algoland-rotate-notice__mascot {
+  display: block;
+  width: clamp(105px, 37vw, 154px);
+  height: auto;
+  margin: 8px auto 5px;
+  filter: drop-shadow(0 0 12px rgba(160, 119, 255, .65));
+}
+
+.algoland-rotate-notice h2 {
+  margin: 0 0 8px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: clamp(21px, 6vw, 28px);
+  line-height: 1.2;
+  color: #ffe1a0;
+  text-shadow: 0 2px 2px #1b0c34;
+}
+
+.algoland-rotate-notice p {
+  margin: 0;
+  color: #fff8e7;
+  font-size: clamp(14px, 4.2vw, 17px);
+  line-height: 1.45;
+}
+
+.algoland-rotate-notice__diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2.5vw, 12px);
+  margin: 16px auto 13px;
+  min-height: 98px;
+}
+
+.algoland-rotate-notice__device {
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 5px;
+  border: 2px solid #ffe4a1;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a86d2a, #f8d381 36%, #5d3628 80%);
+  box-shadow: 0 4px 10px #170b2d, 0 0 10px rgba(255, 206, 109, .25);
+}
+
+.algoland-rotate-notice__device--portrait { width: 54px; height: 94px; }
+.algoland-rotate-notice__device--landscape { width: 108px; height: 62px; }
+
+.algoland-rotate-notice__screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: url('/assets/magical-courtyard-background.webp') center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(30, 13, 55, .65);
+}
+
+.algoland-rotate-notice__device--portrait .algoland-rotate-notice__screen {
+  background-image: linear-gradient(rgba(41, 20, 71, .30), rgba(41, 20, 71, .30)),
+    url('/assets/magical-courtyard-background.webp');
+}
+
+.algoland-rotate-notice__arrow {
+  flex: 0 1 54px;
+  width: 54px;
+  min-width: 34px;
+  color: #ffdc83;
+  filter: drop-shadow(0 0 4px rgba(255, 213, 109, .5));
+  animation: algoland-rotate-arrow 2.4s ease-in-out infinite;
+}
+
+.algoland-rotate-notice .algoland-rotate-notice__hint {
+  padding: 10px 9px;
+  border: 1px solid rgba(255, 216, 131, .65);
+  border-radius: 12px;
+  background: rgba(22, 10, 43, .45);
+  color: #ffedc4;
+  font-weight: 650;
+}
+
+.algoland-rotate-notice__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px auto 0;
+  color: #efc674;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.algoland-rotate-notice__ornament::before,
+.algoland-rotate-notice__ornament::after {
+  content: '';
+  width: 38px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #efc674, transparent);
+}
+
 @media screen and (max-width: 600px) and (orientation: portrait) {
-  .algoland-rotate-notice {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    z-index: 2147483647;
-    display: flex;
+  .algoland-rotate-notice--to-landscape { display: flex; }
+}
+
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+  .algoland-rotate-notice--to-portrait { display: flex; padding: 16px 20px 12px; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__card {
+    display: grid;
+    grid-template-columns: minmax(86px, 28%) minmax(0, 1fr);
     align-items: center;
-    justify-content: center;
-    padding: 20px;
-    box-sizing: border-box;
-    background: radial-gradient(circle at top, #6040a0 0%, #29174f 62%, #1b103b 100%);
-    color: #fff8e7;
-    font-family: 'Poppins', system-ui, sans-serif;
-    text-align: center;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    column-gap: 16px;
+    width: min(100%, 650px);
+    padding: 16px 22px 12px;
   }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__mascot {
+    grid-column: 1;
+    grid-row: 1 / 7;
+    width: min(100%, 160px);
+    max-height: 58dvh;
+    object-fit: contain;
+    margin: auto;
+  }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__card > :not(.algoland-rotate-notice__crest):not(.algoland-rotate-notice__mascot) { grid-column: 2; }
+  .algoland-rotate-notice--to-portrait h2 { font-size: clamp(18px, 4vw, 25px); margin: 3px 0 4px; }
+  .algoland-rotate-notice--to-portrait p { font-size: clamp(13px, 2.5vw, 16px); line-height: 1.3; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__diagram { min-height: 80px; margin: 7px auto; gap: 9px; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__device--portrait { width: 46px; height: 80px; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__device--landscape { width: 94px; height: 54px; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__hint { padding: 7px 8px; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__ornament { margin-top: 5px; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__device--portrait .algoland-rotate-notice__screen {
+    background-image: url('/assets/avatar-selection-background.webp');
+  }
+  .algoland-rotate-notice--to-portrait.algoland-rotate-notice--welcome .algoland-rotate-notice__device--portrait .algoland-rotate-notice__screen {
+    background-image: url('../assets/welcome-screen.webp');
+  }
+}
 
-  .algoland-rotate-notice__card {
-    width: min(100%, 380px);
-    box-sizing: border-box;
-    padding: 26px 18px;
-    border: 3px solid #f2c66b;
-    border-radius: 28px;
-    background: rgba(47, 25, 95, .96);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, .35), 0 0 22px rgba(242, 198, 107, .25);
-  }
+@media (orientation: landscape) and (max-height: 300px) and (pointer: coarse) {
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__card { padding: 12px 16px 9px; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__diagram { min-height: 64px; margin: 4px auto; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__device--portrait { width: 38px; height: 64px; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__device--landscape { width: 76px; height: 44px; }
+  .algoland-rotate-notice--to-portrait .algoland-rotate-notice__ornament { display: none; }
+}
 
-  .algoland-rotate-notice__symbol {
-    display: block;
-    font-size: clamp(48px, 14vw, 74px);
-    margin-bottom: 12px;
-  }
+@keyframes algoland-rotate-arrow {
+  0%, 100% { transform: translateX(-2px) rotate(-5deg); }
+  50% { transform: translateX(3px) rotate(5deg); }
+}
 
-  .algoland-rotate-notice h2 {
-    margin: 0 0 12px;
-    font-size: clamp(20px, 6vw, 28px);
-    color: #ffe09b;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .algoland-rotate-notice__arrow { animation: none; }
+}
 
-  .algoland-rotate-notice p {
-    margin: 0 0 12px;
-    font-size: clamp(14px, 4vw, 17px);
-    line-height: 1.55;
-  }
-
-  .algoland-rotate-notice .algoland-rotate-notice__hint {
-    margin-bottom: 0;
-    color: #f4d79b;
-    font-weight: 700;
-  }
-  
+/* Keep the entire message visible on short portrait viewports when possible. */
+@media screen and (max-width: 600px) and (orientation: portrait) and (max-height: 540px) {
+  .algoland-rotate-notice { padding: 17px 14px 12px; }
+  .algoland-rotate-notice__card { padding: 18px 16px 12px; }
+  .algoland-rotate-notice__mascot { width: 92px; margin: 5px auto 3px; }
+  .algoland-rotate-notice__diagram { margin: 8px auto; min-height: 82px; }
+  .algoland-rotate-notice__device--portrait { width: 46px; height: 80px; }
+  .algoland-rotate-notice__device--landscape { width: 94px; height: 54px; }
+  .algoland-rotate-notice .algoland-rotate-notice__hint { padding: 7px 8px; }
+  .algoland-rotate-notice__ornament { margin-top: 5px; }
 }

@@ -1,7 +1,14 @@
-import { motion } from "framer-motion";
 import { ArrowLeft, Castle } from "lucide-react";
 import type { AvatarId } from "./AvatarCard";
 import "./HomeScreen.css";
+import libraryGate from "../assets/courtyard-portal-library.webp";
+import workshopGate from "../assets/courtyard-portal-workshop.webp";
+import quizGate from "../assets/courtyard-portal-quiz.webp";
+import awardsGate from "../assets/courtyard-portal-awards.webp";
+import libraryMask from "../assets/courtyard-portal-library-mask.png";
+import workshopMask from "../assets/courtyard-portal-workshop-mask.png";
+import quizMask from "../assets/courtyard-portal-quiz-mask.png";
+import awardsMask from "../assets/courtyard-portal-awards-mask.png";
 
 type Props = {
   onStart: () => void;
@@ -36,10 +43,10 @@ function CourtyardCloud({ name, children }: { name: string; children: string }) 
 export default function HomeScreen(props: Props) {
   const avatar = props.avatarId ? avatars[props.avatarId] : null;
   const gates = [
-    { key: "library", title: "Μαγική Βιβλιοθήκη", subtitle: "Θεωρία", onClick: props.onTheory },
-    { key: "workshop", title: "Εργαστήριο Γρίφων", subtitle: "Δραστηριότητες", onClick: props.onActivity },
-    { key: "quiz", title: "Αίθουσα Δοκιμασιών", subtitle: "Quiz", onClick: props.onQuiz },
-    { key: "awards", title: "Αίθουσα Επιτευγμάτων", subtitle: "Αποτελέσματα", onClick: props.onCertificate },
+    { key: "library", art: libraryGate, mask: libraryMask, title: "Μαγική Βιβλιοθήκη", heading: ["Μαγική", "Βιβλιοθήκη"], subtitle: "Θεωρία", onClick: props.onTheory },
+    { key: "workshop", art: workshopGate, mask: workshopMask, title: "Εργαστήριο Γρίφων", heading: ["Εργαστήριο", "Γρίφων"], subtitle: "Δραστηριότητες", onClick: props.onActivity },
+    { key: "quiz", art: quizGate, mask: quizMask, title: "Αίθουσα Δοκιμασιών", heading: ["Αίθουσα", "Δοκιμασιών"], subtitle: "Quiz", onClick: props.onQuiz },
+    { key: "awards", art: awardsGate, mask: awardsMask, title: "Αίθουσα Επιτευγμάτων", heading: ["Αίθουσα", "Επιτευγμάτων"], subtitle: "Αποτελέσματα", onClick: props.onCertificate },
   ] as const;
   return (
     <main className="castle-courtyard">
@@ -51,14 +58,20 @@ export default function HomeScreen(props: Props) {
           <span>Διάλεξε μια μαγική πύλη για την επόμενη περιπέτειά σου.</span>
         </div>
         <nav className="castle-courtyard-gates" aria-label="Οι αίθουσες του Κάστρου της Γνώσης">
-          {gates.map(({ key, title, subtitle, onClick }) => (
-            <motion.button key={key} type="button"
+          {gates.map(({ key, art, mask, title, heading, subtitle, onClick }) => (
+            <button key={key} type="button"
               className={`castle-courtyard-gate castle-courtyard-gate--${key}`}
-              onClick={onClick} whileHover={{ y: -5, scale: 1.035 }} whileTap={{ scale: .97 }}
-              transition={{ type: "spring", stiffness: 260, damping: 20 }}
+              onClick={onClick}
               aria-label={`${title} — ${subtitle}`}>
-              <img className="castle-courtyard-gate-art" src={`/assets/courtyard-portal-${key}.webp`} alt="" aria-hidden="true" />
-            </motion.button>
+              <span className="castle-courtyard-gate-art" aria-hidden="true"
+                style={{ maskImage: `url(${mask})`, WebkitMaskImage: `url(${mask})` }}>
+                <img src={art} alt="" />
+              </span>
+              <span className="castle-courtyard-gate-label" aria-hidden="true">
+                <strong>{heading.map(line => <span key={line}>{line}</span>)}</strong>
+                <small>{subtitle}</small>
+              </span>
+            </button>
           ))}
         </nav>
         <div className="castle-courtyard-companions">
@@ -68,7 +81,7 @@ export default function HomeScreen(props: Props) {
           </div>
           {avatar && <div className="castle-courtyard-companion castle-courtyard-companion--avatar">
             <img src={avatar.image} alt={avatar.name} />
-            <CourtyardCloud name={avatar.name}>Είμαι έτοιμος για περιπέτεια!</CourtyardCloud>
+            <CourtyardCloud name={avatar.name}>{props.avatarId === "puzzle-luna" || props.avatarId === "tech-nova" ? "Είμαι έτοιμη για περιπέτεια!" : "Είμαι έτοιμος για περιπέτεια!"}</CourtyardCloud>
           </div>}
         </div>
         <nav className="castle-courtyard-bottom-nav" aria-label="Πλοήγηση Μαγικής Αυλής">

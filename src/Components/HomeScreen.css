@@ -51,14 +51,45 @@
 .castle-courtyard-gate--quiz { left: 64.4%; }
 .castle-courtyard-gate--awards { left: 82.5%; }
 .castle-courtyard-gate-art {
-  display: block; width: 100%; height: 100%; object-fit: fill;
-  border-radius: inherit; filter: drop-shadow(0 0 5px #ffd06280);
+  position: relative; display: block; width: 100%; height: 100%; overflow: hidden;
+  mask-size: 100% 100%; mask-repeat: no-repeat; mask-mode: alpha;
+  -webkit-mask-size: 100% 100%; -webkit-mask-repeat: no-repeat;
   transition: filter .2s ease;
 }
+/* Scale the room uniformly; only the transparent doorway mask follows the arch. */
+.castle-courtyard-gate-art img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  object-position: center 42%;
+}
+.castle-courtyard-gate-art::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 52%, var(--gate-shade) 87%);
+}
+.castle-courtyard-gate--library { --gate-shade: #29084b; }
+.castle-courtyard-gate--workshop { --gate-shade: #043c2a; }
+.castle-courtyard-gate--quiz { --gate-shade: #622800; }
+.castle-courtyard-gate--awards { --gate-shade: #59082c; }
 .castle-courtyard-gate:focus-visible { outline: 3px solid #fff1ae; outline-offset: 2px; }
 .castle-courtyard-gate:hover .castle-courtyard-gate-art,
-.castle-courtyard-gate:focus-visible .castle-courtyard-gate-art {
-  filter: brightness(1.12) drop-shadow(0 0 12px #ffd36e);
+.castle-courtyard-gate:focus-visible .castle-courtyard-gate-art,
+.castle-courtyard-gate:active .castle-courtyard-gate-art {
+  filter: brightness(1.2) drop-shadow(0 0 10px #ffd36e);
+}
+/* Live Greek labels: sharp at every resolution, independent of the portal art. */
+.castle-courtyard-gate-label {
+  position: absolute; inset: auto 7% 10% 7%;
+  display: flex; flex-direction: column; align-items: center; gap: .25em;
+  color: #fff8e7; text-align: center; pointer-events: none;
+  font: 700 clamp(9px, min(1.5vw, 4.5dvh), 20px)/1.08 'Poppins', system-ui, sans-serif;
+  text-shadow: 0 2px 3px #10091e, 0 0 5px #10091e;
+}
+.castle-courtyard-gate-label strong { display: block; font-weight: 800; }
+.castle-courtyard-gate-label strong span { display: block; }
+.castle-courtyard-gate-label small { font-size: .76em; font-weight: 600; color: #ffe8b4; }
+.castle-courtyard-gate--awards .castle-courtyard-gate-label { bottom: 7%; left: 4%; right: 4%; }
+.castle-courtyard-gate--awards .castle-courtyard-gate-label strong { font-size: .92em; }
+@media (orientation: portrait) {
+  .castle-courtyard-gate-label { font-size: clamp(12px, 3.7vw, 20px); }
 }
 .castle-courtyard-companions {
   position: absolute; left: 2%; top: 12%; bottom: 5%; width: 22%; z-index: 2;

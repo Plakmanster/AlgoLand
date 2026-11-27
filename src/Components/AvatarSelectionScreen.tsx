@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import AvatarCard, { type AvatarId, type AvatarOption } from './AvatarCard';
 import './AvatarSelectionScreen.css';
-import './WelcomeScreenPortrait.css';
+import RotateDeviceNotice from "./RotateDeviceNotice";
 
 const avatars: AvatarOption[] = [
   { id: 'explorer-max', name: 'Explorer Max', description: 'Εξερευνά, ανακαλύπτει και δεν τα παρατά ποτέ!', image: '/assets/avatars/ExplorerMax.png', color: '#1677e8', icon: '🧭' },
@@ -21,11 +21,7 @@ export default function AvatarSelectionScreen({ studentName, onBack, onContinue 
 
   return (
     <main className="algoland-avatar-screen">
-      <div className="algoland-welcome-portrait-notice" role="status" aria-live="polite">
-        <span className="algoland-welcome-portrait-icon" aria-hidden="true">📱</span>
-        <strong>Γύρισε το κινητό σου κάθετα!</strong>
-        <span>Για να διαλέξεις τον ήρωά σου, κράτησε τη συσκευή σε κατακόρυφη θέση.</span>
-      </div>
+      <RotateDeviceNotice target="portrait" context="avatar" />
       <div className="algoland-avatar-scene">
         <img className="algoland-avatar-scene-image" src="/assets/avatar-selection-background.webp" alt="" aria-hidden="true" />
         <header className="algoland-avatar-header">
