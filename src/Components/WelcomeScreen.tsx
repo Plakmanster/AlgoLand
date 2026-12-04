@@ -30,6 +30,7 @@ export default function WelcomeScreen({
     >
       <RotateDeviceNotice target="portrait" context="welcome" />
       <div
+        data-algoland-audio-anchor
         style={{
           width: "100%",
           maxWidth: "1024px",

@@ -54,7 +54,7 @@ export default function QuizScreen({ avatarId, onBack, onFinish }: Props) {
         <div className={`royal-quiz-answers ${current.order ? "ordering" : ""}`}>
           {current.answers.map((answer,i) => { const active = current.order ? order.includes(i) : selected === i; return <button type="button" key={`${index}-${i}`} aria-pressed={active} className={active ? "selected" : ""} onClick={() => current.order ? setOrder(old => old.includes(i) ? old.filter(v=>v!==i) : [...old,i]) : setSelected(i)}><span className="royal-quiz-number">{current.order ? (active ? order.indexOf(i)+1 : "–") : ["Α","Β","Γ","Δ"][i]}</span><span>{answer}</span></button>; })}
         </div>
-        <footer className="royal-quiz-footer">{current.order && <button type="button" className="royal-quiz-reset" onClick={() => setOrder([])}>↺ Επαναφορά ({order.length}/4)</button>}<button type="button" className="royal-quiz-next" disabled={!ready} onClick={next}>{index===questions.length-1 ? "Ολοκλήρωση" : "Επόμενη δοκιμασία"} →</button></footer>
+        <footer className="royal-quiz-footer">{current.order && <button type="button" className="royal-quiz-reset" onClick={() => setOrder([])}>↺ Επαναφορά ({order.length}/4)</button>}<button type="button" className="royal-quiz-next" disabled={!ready} data-algoland-sound={index === questions.length - 1 ? "none" : "select"} onClick={next}>{index===questions.length-1 ? "Ολοκλήρωση" : "Επόμενη δοκιμασία"} →</button></footer>
       </section>
       <aside className="royal-quiz-companion">{avatarId && <><img src={`/assets/avatars/${avatars[avatarId]}.png`} alt={avatars[avatarId]}/><CloudBubble mirrored>{avatarMessages[index % avatarMessages.length]}</CloudBubble></>}</aside>
     </div>

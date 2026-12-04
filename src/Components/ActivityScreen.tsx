@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { playSound } from "../audio/gameAudio";
 import {
   DndContext, closestCenter, KeyboardSensor, MouseSensor, TouchSensor,
   useSensor, useSensors, type DragEndEvent,
@@ -105,15 +106,20 @@ export default function ActivityScreen({ avatarId, onBack, onComplete }: Props) 
     if (!over || active.id === over.id || solved[missionIndex]) return;
     const from = steps.indexOf(String(active.id));
     const to = steps.indexOf(String(over.id));
-    if (from !== -1 && to !== -1) reorder(arrayMove(steps, from, to));
+    if (from !== -1 && to !== -1) {
+      reorder(arrayMove(steps, from, to));
+      playSound("select");
+    }
   }
 
   function check() {
     if (steps.every((step, index) => step === mission.steps[index])) {
+      playSound("correct");
       setSolved((previous) => previous.map((value, index) => index === missionIndex ? true : value));
       setFeedback("correct");
       setShowHint(false);
     } else {
+      playSound("retry");
       setFeedback("wrong");
     }
   }
@@ -187,7 +193,7 @@ export default function ActivityScreen({ avatarId, onBack, onComplete }: Props) 
                     "⭐ Κέρδισες το δεύτερο αστέρι!",
                     "⭐⭐⭐ Κέρδισες και τα τρία αστέρια!",
                   ][missionIndex]}</p>
-                  <button className="workshop__reward-next" type="button" onClick={() => {
+                  <button className="workshop__reward-next" type="button" data-algoland-sound="reward" onClick={() => {
                     setRewardAcknowledged((previous) => previous.map((value, index) => index === missionIndex ? true : value));
                     if (missionIndex === missions.length - 1) onComplete();
                     else goTo(missionIndex + 1);
@@ -227,7 +233,7 @@ export default function ActivityScreen({ avatarId, onBack, onComplete }: Props) 
                   <button className="workshop__hint-button" type="button" onClick={() => setShowHint((value) => !value)}>
                     💡 {showHint ? "Κρύψε βοήθεια" : "Βοήθεια AlgoBot"}
                   </button>
-                  <button className="workshop__check" type="button" onClick={check}>✨ Έλεγχος αλγορίθμου</button>
+                  <button className="workshop__check" type="button" data-algoland-sound="none" onClick={check}>✨ Έλεγχος αλγορίθμου</button>
                 </>}
 
               </div>

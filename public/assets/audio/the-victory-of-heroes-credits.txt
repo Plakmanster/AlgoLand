@@ -1,0 +1,10 @@
+AlgoLand — third-party music attribution
+
+The Victory Of Heroes © 2016 by Shane Ivers
+Music: The Victory Of Heroes by Shane Ivers - https://www.silvermansound.com
+Source: https://www.silvermansound.com/free-music/the-victory-of-heroes
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The original MP3 is unchanged; only the filename was changed for integration.
+The game repeats the track and controls its playback volume.

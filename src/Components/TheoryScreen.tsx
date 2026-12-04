@@ -89,7 +89,7 @@ export default function TheoryScreen({ avatarId, onBack, onNext }: Props) {
               </div>
             )}
 
-            <button type="button" className="castle-library-book-target" onClick={() => setBookOpen(true)} aria-label="Άνοιξε το μαγικό βιβλίο και ξεκίνα το μάθημα">
+            <button type="button" className="castle-library-book-target" data-algoland-sound="page" onClick={() => setBookOpen(true)} aria-label="Άνοιξε το μαγικό βιβλίο και ξεκίνα το μάθημα">
               <span className="castle-library-book-caption">📖 Άνοιξε το μαγικό βιβλίο <span aria-hidden="true">✦</span></span>
             </button>
           </>
@@ -97,12 +97,12 @@ export default function TheoryScreen({ avatarId, onBack, onNext }: Props) {
           <section className="castle-library-lesson" aria-label="Μαγικό βιβλίο των αλγορίθμων">
             <div className="castle-library-lesson-header">
               <span>📖 Το Μαγικό Βιβλίο των Αλγορίθμων</span>
-              <button type="button" onClick={() => setBookOpen(false)} aria-label="Κλείσε το βιβλίο">✕</button>
+              <button type="button" data-algoland-sound="page" onClick={() => setBookOpen(false)} aria-label="Κλείσε το βιβλίο">✕</button>
             </div>
             <div className="castle-library-lesson-body">
               <nav className="castle-library-chapters" aria-label="Κεφάλαια θεωρίας">
                 {chapters.map((item, index) => (
-                  <button key={item.title} type="button" className={chapter === index ? "active" : ""} onClick={() => setChapter(index)} aria-current={chapter === index ? "step" : undefined}>
+                  <button key={item.title} type="button" className={chapter === index ? "active" : ""} data-algoland-sound={chapter === index ? "none" : "page"} onClick={() => setChapter(index)} aria-current={chapter === index ? "step" : undefined}>
                     {item.icon} <span>{item.title}</span>
                   </button>
                 ))}
@@ -200,12 +200,12 @@ export default function TheoryScreen({ avatarId, onBack, onNext }: Props) {
               </div>
 
               <div className="castle-library-lesson-footer">
-                <button type="button" className="castle-library-secondary" onClick={() => chapter === 0 ? setBookOpen(false) : setChapter(chapter - 1)}>← {chapter === 0 ? "Κλείσιμο βιβλίου" : "Προηγούμενη σελίδα"}</button>
+                <button type="button" className="castle-library-secondary" data-algoland-sound="page" onClick={() => chapter === 0 ? setBookOpen(false) : setChapter(chapter - 1)}>← {chapter === 0 ? "Κλείσιμο βιβλίου" : "Προηγούμενη σελίδα"}</button>
                 <span className="castle-library-page-count" aria-live="polite">{chapter + 1} / {chapters.length}{hasOverflow && <small>Κύλησε για ανάγνωση ↕</small>}</span>
                 {chapter < chapters.length - 1 ? (
-                  <button type="button" className="castle-library-primary" onClick={() => setChapter(chapter + 1)}>Επόμενη σελίδα →</button>
+                  <button type="button" className="castle-library-primary" data-algoland-sound="page" onClick={() => setChapter(chapter + 1)}>Επόμενη σελίδα →</button>
                 ) : (
-                  <button type="button" className="castle-library-primary" onClick={onNext}>Στο Εργαστήριο Γρίφων →</button>
+                  <button type="button" className="castle-library-primary" data-algoland-sound="gate" onClick={onNext}>Στο Εργαστήριο Γρίφων →</button>
                 )}
               </div>
             </div>

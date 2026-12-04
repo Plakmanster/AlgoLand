@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { AvatarId } from "./AvatarCard";
 import { downloadCertificate, awardFor, avatarNames } from "./achievementCertificate";
 import "./ResultsScreen.css";
@@ -48,6 +48,20 @@ function Trophy({ color, light, dark, locked }: { color: string; light: string; 
   </svg>;
 }
 
+// Follow the arch of the illustrated ribbon without changing the parchment image.
+function AwardRibbon({ locked }: { locked: boolean }) {
+  const pathId = useId();
+  const label = locked ? "Η απονομή σε περιμένει" : "Βασιλική απονομή";
+  return <div className="awards-ribbon">
+    <svg viewBox="0 0 320 68" preserveAspectRatio="none" role="img" aria-label={label}>
+      <defs><path id={pathId} d="M 8 50 Q 160 19 312 50" /></defs>
+      <text className={locked ? "awards-ribbon-label awards-ribbon-label--locked" : "awards-ribbon-label"} textAnchor="middle">
+        <textPath href={`#${pathId}`} startOffset="50%">{label}</textPath>
+      </text>
+    </svg>
+  </div>;
+}
+
 export default function ResultsScreen({ score, studentName, avatarId, completedAt, onRestart, onQuiz }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -71,7 +85,7 @@ export default function ResultsScreen({ score, studentName, avatarId, completedA
       <Companion name="AlgoBot" src="/assets/AlgoBot.png" message={score === null ? "Πάμε στο Quiz!" : "Τα κατάφερες!"} />
       <section className="awards-center" aria-label="Η επιβράβευσή σου">
         <div className="awards-plaque">
-        <div className="awards-ribbon">{score === null ? "Η απονομή σε περιμένει" : "Βασιλική απονομή"}</div>
+        <AwardRibbon locked={score === null} />
         <div className="awards-main">
           <div className="awards-emblem"><Trophy {...award} locked={score === null}/><span className="awards-tier">{score === null ? "Κλειδωμένο" : award.level}</span></div>
           <div className="awards-details">

@@ -22,7 +22,7 @@ export default function AvatarSelectionScreen({ studentName, onBack, onContinue 
   return (
     <main className="algoland-avatar-screen">
       <RotateDeviceNotice target="portrait" context="avatar" />
-      <div className="algoland-avatar-scene">
+      <div className="algoland-avatar-scene" data-algoland-audio-anchor>
         <img className="algoland-avatar-scene-image" src="/assets/avatar-selection-background.webp" alt="" aria-hidden="true" />
         <header className="algoland-avatar-header">
           <button type="button" className="algoland-avatar-back" onClick={onBack}>← Πίσω</button>
@@ -39,7 +39,7 @@ export default function AvatarSelectionScreen({ studentName, onBack, onContinue 
             ))}
           </section>
           <button type="button" className="algoland-avatar-continue" disabled={!selectedId}
-            onClick={() => { if (selectedId) onContinue(selectedId); }}>
+            data-algoland-sound="gate" onClick={() => { if (selectedId) onContinue(selectedId); }}>
             Ξεκινάμε την περιπέτεια! →
           </button>
         </div>

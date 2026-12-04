@@ -1,0 +1,26 @@
+/* Music attribution only; existing audio controls and placement remain unchanged. */
+.algoland-audio__dialog .algoland-audio__credits {
+  border-top: 1px solid #cfa75f;
+  padding-top: 9px;
+  text-align: center;
+  color: #502469;
+  font: 500 13px/1.4 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.algoland-audio__dialog .algoland-audio__credits h3 {
+  margin: 0 0 4px;
+  color: inherit;
+  font: 750 14px/1.3 system-ui, sans-serif;
+}
+.algoland-audio__dialog .algoland-audio__credits p { margin: 2px 0; }
+.algoland-audio__dialog .algoland-audio__credits a {
+  color: #502469;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.algoland-audio__dialog .algoland-audio__credits a:hover { color: #743a9d; }
+@media (orientation: landscape) and (max-height: 440px) {
+  .algoland-audio__dialog .algoland-audio__credits { padding-top: 5px; }
+  .algoland-audio__dialog .algoland-audio__credits h3 { margin-bottom: 2px; }
+  .algoland-audio__dialog .algoland-audio__credits p { margin: 0; }
+}

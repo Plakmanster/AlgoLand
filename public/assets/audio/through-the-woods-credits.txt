@@ -1,0 +1,10 @@
+AlgoLand — third-party music attribution
+
+Through The Woods © 2020 by Shane Ivers
+Music: Through The Woods by Shane Ivers - https://www.silvermansound.com
+Source: https://www.silvermansound.com/free-music/through-the-woods
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The original MP3 is unchanged; only the filename was changed for integration.
+The game repeats the track and controls its playback volume.

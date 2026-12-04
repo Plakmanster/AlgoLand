@@ -1,128 +1,74 @@
 # AlgoLand — Project Context
 
-**Project:** Learn Algorithms Junior / AlgoLand  
+**Project:** Learn Algorithms Junior / AlgoLand — Το Κάστρο των Αλγορίθμων  
 **Audience:** Primary-school children  
-**Stack:** React, TypeScript, Vite  
+**Stack:** React, TypeScript, Vite, dnd-kit, Lucide React, Web Audio API  
 **Repository:** https://github.com/Plakmanster/AlgoLand  
-**Deployment:** Existing Vercel project, connected to GitHub (`master` was used for production at v8.2.0).  
-**Document updated:** 2026-11-14
+**Deployment:** Existing Vercel project connected to GitHub (`master` was the production branch at v8.2.0).  
+**Updated:** 2026-12-05
 
-## 1. Vision
+## 1. Vision and educational approach
 
-AlgoLand is a colorful, story-driven environment for learning algorithms. The student enters a magical world and eventually explores the **Castle of Knowledge (Κάστρο της Γνώσης)**. Visual design, narrative and pedagogy must work together; the product should feel like an interactive learning adventure, not a conventional worksheet website.
+AlgoLand is a Greek-language, colorful, story-driven environment for learning algorithms and computational thinking. The student explores the Castle of Knowledge (Κάστρο της Γνώσης) with AlgoBot and a chosen avatar. The experience should feel like an interactive learning adventure, not a worksheet website. Support effort, curiosity, sequencing, clear instructions and debugging through meaningful feedback.
 
-## 2. Current baseline and versioning
+## 2. Baseline and release status
 
-- **v8.0:** Dashboard redesign completed.
-- **v8.1:** Welcome / AlgoLand introduction completed.
-- **v8.2.0:** Stable Git tag, commit `fd3daf9`; deployed successfully to Vercel and tested on desktop and mobile.
-- **v8.2.1 (proposed):** Publish the currently approved avatar-selection layout adjustment. **Do not mark it published or tagged until deployment is verified.**
-- **Next:** Castle interior visual system; AlgoBot + selected avatar companionship; enriched Theory, Activity, Quiz, Results and Certificate.
+- Historical recovery point: v8.2.0 (`fd3daf9`), previously deployed to Vercel.
+- Previous stable baseline: v8.6.0 (27/11/2026). Includes mobile orientation improvements, Puzzle Luna and redesigned courtyard gates.
+- Current version: **v8.7.0**. Audio integration, visual refinements, cleanup and branding. Verify the Git tag and remote before marking the release published.
+- v13 cleanup completed on the user's Windows machine on 05/12/2026: 19 unused files removed, Framer Motion uninstalled, production build passed. A verified backup was retained outside the project.
+- v14: favicon, HTML metadata and documentation. Keep both package manifests at version 8.7.0 without restoring removed dependencies.
 
-Preserve the `v8.2.0` tag as a recovery point. Use a development/fix branch where practical, test before merging into the Vercel production branch, and create a new tag only after verification.
+## 3. Current student flow and state
 
-## 3. Existing student flow
+Welcome → Avatar Selection → Magical Courtyard → freely accessible Theory / Activity / Quiz / Results.
 
-**Welcome → Avatar Selection → Dashboard → Theory / Activity / Quiz / Results**.
+- `src/App.tsx` holds screen, student name, avatar, score, completion date and the celebration flag in React state.
+- Selecting a new avatar resets score and completion state. The Results screen supports entry before or after a completed quiz.
+- Student progress is transient; there is no persistent learner profile or progress database in this implementation. Audio preferences are persisted locally.
+- Preserve approved artwork and layouts. Mobile orientation prompts are portrait for Welcome/Avatar, landscape after avatar confirmation. The shared `RotateDeviceNotice` is rendered as a portal.
 
-- Keep the established Welcome and Dashboard designs unless the user explicitly requests changes.
-- `studentName` is held in React state; avatar selection adds an `avatarId` state.
-- Avatar selection is implemented with real clickable React/CSS cards, not a flattened image.
-- Selected avatar should eventually be reflected consistently in subsequent screens and in achievements/certificates.
-- State is currently transient; persistent progress is a future feature, not yet guaranteed.
+## 4. Avatars and educational rooms
 
-## 4. Avatar-selection art and layout
+Avatar IDs: `explorer-max`, `tech-nova`, `puzzle-luna`, `wizard-of-logic`. Assets under `public/assets/avatars/`: `ExplorerMax.png`, `TechNova.png`, `PuzzleLuna.png`, `WizardOfLogic.png`. AlgoBot: `public/assets/AlgoBot.png`.
 
-Assets:
+| Screen | Current implementation |
+| --- | --- |
+| Welcome / Avatar | Name entry, selectable React/CSS avatar cards |
+| Home | Magical courtyard with four interactive gates |
+| Theory | Magical library, five chapters and companion dialogue |
+| Activity | Three sequencing missions with drag & drop, hints and feedback |
+| Quiz | Ten questions, multiple choice and ordering, no correctness sound cues |
+| Results | Bronze/silver/gold trophy, supportive feedback, personalized PDF certificate after quiz completion |
 
-- `public/assets/avatar-selection-background.webp`
-- `public/assets/avatars/ExplorerMax.png`
-- `public/assets/avatars/TechNova.png`
-- `public/assets/avatars/RoboCadet.png`
-- `public/assets/avatars/WizardOfLogic.png`
+Keep both AlgoBot and the selected avatar in the educational rooms; do not hard-code a replacement avatar. Keep dialogue concise and age-appropriate. The certificate is generated client-side by `src/Components/achievementCertificate.ts`.
 
-Avatar roles/colors: Explorer Max (blue, exploration); Tech Nova (purple, creative technology); RoboCadet (green, logical thinking); Wizard of Logic (orange, imaginative reasoning).
+The active courtyard gate artwork and masks are in `src/assets/`; room backgrounds and other shared artwork are in `public/assets/`. The redundant public gate images were removed in v13.
 
-**Most recent user-approved direction:** Keep the fantasy landscape, the speech/title bubble near its original position but smaller, and the four avatar cards *inside the landscape*, moved low enough **not to cover the purple “Πέτυχε” sign**. The user accepted the current result as good enough and asked to lock/publish it; avoid another unsolicited redesign. The mobile layout previously worked as a 2×2 grid. Do not crop or replace the artwork merely to fit the cards. The exact latest local files must be checked before publishing.
+## 5. Audio architecture — approved behavior
 
-## 5. Future world: inside the Castle of Knowledge
+- `src/audio/gameAudio.ts`: single Web Audio engine, decoded buffers, looping tracks, crossfade, music/effects gains, saved preferences under `algoland.audio.v1`.
+- `src/audio/AudioControls.tsx`: global native dialog, independent volume controls, mute, effect test and attribution links. Keep approved responsive placement, especially bottom-left inside Welcome artwork on portrait mobile.
+- `12-enchanted-adventure.mp3`: Through The Woods, continuous from Welcome through all rooms, including direct entry to Results.
+- `16-victory.mp3`: The Victory Of Heroes, activated only when `QuizScreen.onFinish` sets `celebrating` to true. Leaving Results or entering directly from Home clears the flag. Do not map all Results visits to the victory track.
+- Hover on courtyard gates uses `14-portal-hover.mp3`; gate selection and other effects remain in the active sound map. No correctness cues during assessment.
+- Best-effort autoplay on load, with trusted pointer/key interaction fallback. Browsers may block audible autoplay; this is expected, not a defect in the MP3.
+- Music credits in the audio dialog, README and the two `public/assets/audio/*-credits.txt` files: Shane Ivers / Silverman Sound Studios, CC BY 4.0, track-specific source links. Keep attribution when distributing the tracks.
 
-Each screen should share the same coherent, polished, playful fantasy 3D/storybook visual language as AlgoLand, with distinct castle-interior backgrounds:
+## 6. Branding and project hygiene
 
-| Screen | Concept | Educational focus |
-|---|---|---|
-| Theory | Magical Library of Algorithms | More complete explanations, illustrated everyday examples, short checks for understanding |
-| Activity | Puzzle Workshop | More scenarios, hands-on sequencing, meaningful hints |
-| Quiz | Hall of Challenges | Varied question types, explanations for correct and incorrect answers, supportive feedback |
-| Results / Certificate | Hall of Achievements | Celebrate effort, skills, growth, progress, reusable avatar artwork |
+The favicon is a simplified purple shield and golden crown inspired by the existing achievements hall crest. HTML uses `lang="el"` and the title `AlgoLand – Το Κάστρο των Αλγορίθμων`. The npm package identifier stays `learn-algorithms-junior` for compatibility; the version is `8.7.0`.
 
-The screenshots of current Theory, Activity, Quiz and Dashboard/Results are **legacy visual references**, not the desired final style. Preserve functional logic where appropriate while modernizing the experience.
+Keep `package.json` and `package-lock.json` synchronized. Do not reintroduce Framer Motion, the removed old soundtrack files, unused template assets or retired components. Do not commit `node_modules`, `dist`, local backups, ZIP distributions or secrets.
 
-## 6. Two companions throughout the journey — essential requirement
+## 7. Working agreements and release checklist
 
-The student travels with **both AlgoBot and their own selected avatar** in all educational rooms:
+1. Work incrementally; preserve user-approved screens and functionality.
+2. Use complete copy-ready files or ZIP patches with explicit PowerShell instructions.
+3. Test `npm.cmd run build` and the local dev server on desktop and a real mobile device. Check all gates, learning rooms, orientation prompts, audio settings, victory trigger and certificate download.
+4. Review `git status` and diff before any commit; confirm branch and user approval before push or tag. Do not push experiments to production.
+5. After release approval, create the version tag, verify the Vercel deployment if publishing, and create the NAS backup. Do not claim completion until confirmed.
 
-- **AlgoBot:** Educational guide; explains, gives hints, responds to misconceptions, offers constructive feedback.
-- **Selected avatar:** Narrative partner; encourages, participates in the adventure, celebrates progress and provides personal connection.
-- Always display the avatar actually selected by the student (Explorer Max / Tech Nova / RoboCadet / Wizard of Logic), never hard-code a default character in its place.
-- Coordinate their dialogue so it is contextual, concise, age-appropriate and not distracting. Do not crowd the screen with simultaneous speech bubbles.
-- Feedback should explain *why* an answer works or does not work; avoid punitive framing.
+## 8. Future work (not implemented or approved for this release)
 
-## 7. Planned product improvements
-
-- Context-aware AlgoBot dialogues and avatar interactions.
-- Enriched theory, activity scenarios and quiz formats.
-- Achievements, XP, progress tracking, sounds (with accessible controls), themes.
-- Save/resume student progress with privacy appropriate for children.
-- Personalized PDF certificate using the selected avatar.
-- Responsive layout, keyboard accessibility, readable Greek typography, sensible animation/reduced-motion behavior.
-
-These are **plans**, not claims of implemented functionality.
-
-## 8. Working agreements
-
-1. Work incrementally and test locally with `npm run build` and browser/mobile checks.
-2. Do not change approved Welcome, Dashboard, character artwork or other stable visuals without explicit approval.
-3. Keep the Vercel production deployment stable while iterating; avoid pushing experiments directly to `master`.
-4. Never commit local backups, ZIP distributions, `node_modules`, build artifacts or secrets.
-5. Prefer complete, copy-ready React/TypeScript/CSS files with explicit destination paths and clear Git instructions.
-6. Confirm Git branch, diff and Vercel deployment status before declaring a release published.
-
-## 9. Immediate next steps
-
-1. Verify which branch contains the approved latest avatar layout and which files changed.
-2. Build and visually test the current local version.
-3. Commit only the approved changes plus this context document; push and confirm Vercel Production is **Ready**.
-4. Optionally tag the verified release `v8.2.1` (if unused).
-5. Next session: establish the Castle of Knowledge interior art direction and build the first new room, with both companions.
-
-## Επόμενες εργασίες μετά την v8.5.0
-
-- Κάθετος προσανατολισμός μέχρι και την επιλογή avatar.
-- Οριζόντιος προσανατολισμός μετά την επιλογή avatar.
-- Αντικατάσταση του Robo Cadet.
-- Αισθητική βελτίωση των μαγικών πυλών.
-- Προσθήκη μουσικής και ηχητικών εφέ.
-- Δυνατότητα σίγασης.
-- Πρόσθετες βελτιώσεις.
-- Συνολικός λειτουργικός έλεγχος.
-
-
-## Έκδοση v8.6.0 — 27/11/2026
-
-### Ολοκληρωμένες εργασίες
-- Βελτίωση προσανατολισμού και διάταξης σε κινητές συσκευές.
-- Αντικατάσταση RoboCadet με Puzzle Luna.
-- Ενσωμάτωση Puzzle Luna σε όλες τις ενότητες και στο δίπλωμα.
-- Ανασχεδιασμός των τεσσάρων πυλών της Μαγικής Αυλής.
-- Διόρθωση αναλογιών των γραφικών των πυλών.
-- Ενιαία μαγική προτροπή περιστροφής και στις δύο κατευθύνσεις.
-- Επιτυχείς δοκιμές σε υπολογιστή και πραγματικό κινητό.
-- Επιτυχές production build.
-
-### Επόμενες εργασίες
-- Προσθήκη μουσικής και ηχητικών εφέ.
-- Δυνατότητα σίγασης.
-- Πρόσθετες βελτιώσεις.
-- Συνολικός λειτουργικός έλεγχος.
-
+Persistent learning progress, further accessibility and pedagogical evaluation, expanded learning activities. No new features are required for v8.7.0; prioritize stability and final testing.

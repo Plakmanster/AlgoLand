@@ -152,3 +152,38 @@
   .awards-score small { font-size:10px; }
   .awards-details h3 { line-height:1.08; }
 }
+
+/* Royal lettering: local to the achievements room, not the audio dialog. */
+.awards-header h1 {
+  color:#ffda80;
+  text-shadow:0 2px 2px #35164e,0 0 5px #35164e,0 0 12px #35164e;
+}
+.awards-room .awards-button:not(.awards-gold),
+#root .algoland-audio[data-screen="results"] .algoland-audio__toggle {
+  color:#ffe09a;
+  text-shadow:0 1px 2px #30143d;
+}
+/* The SVG stretches with the existing illustrated scroll so the arc stays aligned. */
+.awards-room .awards-ribbon {
+  top:8%; width:32%; height:12%; display:block; padding:0;
+  text-shadow:none;
+}
+.awards-ribbon > svg { display:block; width:100%; height:100%; overflow:visible; }
+.awards-ribbon-label {
+  font:700 29px Georgia, 'Times New Roman', serif;
+  fill:#603719; stroke:#ffe4a6; stroke-width:.65px; paint-order:stroke fill;
+  letter-spacing:0;
+}
+.awards-ribbon-label--locked { font-size:24px; }
+
+/* Royal title: lower the heading into the purple drapery below the crest.
+   A visual translation preserves the layout of the back button and award stage. */
+.awards-header h1 {
+  transform:translateY(clamp(24px, calc(44dvh - max(25dvh, 14.07vw)), 180px));
+}
+@media (orientation:landscape) and (max-height:420px) {
+  .awards-header h1 { transform:translateY(clamp(12px, 10dvh, 42px)); }
+}
+@media (orientation:portrait) {
+  .awards-header h1 { transform:translateY(clamp(18px, 5dvh, 48px)); }
+}

@@ -1,5 +1,6 @@
 import { ArrowLeft, Castle } from "lucide-react";
 import type { AvatarId } from "./AvatarCard";
+import { playSound } from "../audio/gameAudio";
 import "./HomeScreen.css";
 import libraryGate from "../assets/courtyard-portal-library.webp";
 import workshopGate from "../assets/courtyard-portal-workshop.webp";
@@ -61,6 +62,10 @@ export default function HomeScreen(props: Props) {
           {gates.map(({ key, art, mask, title, heading, subtitle, onClick }) => (
             <button key={key} type="button"
               className={`castle-courtyard-gate castle-courtyard-gate--${key}`}
+              data-algoland-sound="gate"
+              onPointerEnter={event => {
+                if (event.pointerType === "mouse" && event.buttons === 0) playSound("hover");
+              }}
               onClick={onClick}
               aria-label={`${title} — ${subtitle}`}>
               <span className="castle-courtyard-gate-art" aria-hidden="true"
