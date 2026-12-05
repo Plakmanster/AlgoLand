@@ -1,0 +1,108 @@
+/* Native modal: the castle stays visible but inert behind the backdrop. */
+.algoland-feedback-dialog {
+  box-sizing: border-box;
+  width: min(94vw, 580px);
+  max-width: calc(100vw - 20px);
+  max-height: calc(100dvh - 20px);
+  margin: auto;
+  padding: clamp(14px, 3vw, 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 3px solid #e8c477;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #553075, #2d1745 75%);
+  box-shadow: 0 0 0 2px #8e602f, 0 18px 50px #160b29b3;
+  color: #fff3dc;
+  color-scheme: light;
+  font: 16px/1.4 system-ui, 'Segoe UI', sans-serif;
+  text-align: left;
+}
+.algoland-feedback-dialog::backdrop { background: #180d2bb3; backdrop-filter: blur(5px); }
+.algoland-feedback-dialog h2 {
+  margin: 0 0 5px;
+  color: #ffda80;
+  font: 700 clamp(21px, 4vw, 29px)/1.2 Georgia, serif;
+  text-align: center;
+  letter-spacing: 0;
+}
+.algoland-feedback-dialog .feedback-intro { text-align: center; margin: 0 0 14px; }
+.algoland-feedback-dialog .feedback-form { display: grid; gap: 9px; }
+.algoland-feedback-dialog .feedback-fields,
+.algoland-feedback-dialog .feedback-rating { border: 0; padding: 0; margin: 0; min-width: 0; }
+.algoland-feedback-dialog .feedback-fields { display: grid; gap: 7px; }
+.algoland-feedback-dialog .feedback-rating legend,
+.algoland-feedback-dialog .feedback-label { color: #ffdf97; font-weight: 700; }
+.algoland-feedback-dialog .feedback-rating legend { margin-bottom: 7px; padding: 0; }
+.algoland-feedback-dialog .feedback-rating-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.algoland-feedback-dialog .feedback-rating-choice { position: relative; min-width: 0; cursor: pointer; }
+.algoland-feedback-dialog .feedback-rating-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.algoland-feedback-dialog .feedback-rating-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 66px; padding: 5px 2px; border: 2px solid #a68a62; border-radius: 10px;
+  background: #3c2255; font-size: clamp(10px, 2.5vw, 13px); text-align: center;
+  overflow-wrap: anywhere;
+}
+.algoland-feedback-dialog .feedback-face { font-size: clamp(22px, 5vw, 30px); line-height: 1.15; }
+.algoland-feedback-dialog .feedback-rating-choice input:checked + span { background: #f5d38c; color: #39234f; border-color: #fff2c6; font-weight: 700; }
+.algoland-feedback-dialog .feedback-rating-choice input:focus-visible + span,
+.algoland-feedback-dialog :is(textarea, button, a, input[type="checkbox"], .feedback-name):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.algoland-feedback-dialog .feedback-label { margin-top: 3px; }
+.algoland-feedback-dialog .feedback-label small { font-weight: 400; font-size: .8em; }
+.algoland-feedback-dialog textarea,
+.algoland-feedback-dialog .feedback-name {
+  box-sizing: border-box; display: block; width: 100%;
+  border: 2px solid #c8a05b; border-radius: 9px; padding: 9px 10px;
+  background: #fff7e6; color: #39234f; font: inherit;
+}
+.algoland-feedback-dialog textarea { min-height: 64px; resize: vertical; }
+.algoland-feedback-dialog .feedback-name { min-height: 42px; }
+.algoland-feedback-dialog .feedback-privacy { font-size: 13px; color: #f0e2f5; margin: 4px 0; }
+.algoland-feedback-dialog .feedback-confirm { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; cursor: pointer; }
+.algoland-feedback-dialog .feedback-confirm input { flex: 0 0 auto; width: 18px; height: 18px; accent-color: #b67a31; margin: 1px 0 0; }
+.algoland-feedback-dialog .feedback-actions { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+.algoland-feedback-dialog .feedback-actions button,
+.algoland-feedback-dialog .feedback-success button { font-size: 15px; min-height: 44px; }
+.algoland-feedback-dialog .feedback-status:empty { display: none; }
+.algoland-feedback-dialog .feedback-error { padding: 9px; border-radius: 8px; background: #fff0dc; color: #842239; font-size: 14px; }
+.algoland-feedback-dialog .feedback-success { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 14px 0 4px; }
+.algoland-feedback-dialog .feedback-success h3 { margin: 0; color: #ffda80; font-size: 20px; }
+@media (orientation: landscape) and (max-height: 420px) {
+  .algoland-feedback-dialog { padding: 12px 16px; max-height: calc(100dvh - 12px); }
+  .algoland-feedback-dialog .feedback-intro { margin-bottom: 8px; }
+  .algoland-feedback-dialog .feedback-rating-tile { min-height: 48px; }
+}
+
+/* Compact touch layout for phones in landscape; desktop and portrait keep their styling. */
+@media (orientation: landscape) and (max-height: 480px) and (pointer: coarse) {
+  .algoland-feedback-dialog {
+    padding: 8px 14px;
+    max-height: calc(100dvh - 12px);
+    border-radius: 17px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .algoland-feedback-dialog h2 { font-size: 21px; margin-bottom: 3px; }
+  .algoland-feedback-dialog .feedback-intro { font-size: 13px; margin-bottom: 7px; }
+  .algoland-feedback-dialog .feedback-form { gap: 6px; }
+  .algoland-feedback-dialog .feedback-fields { gap: 4px; }
+  .algoland-feedback-dialog .feedback-label { margin-top: 2px; }
+  .algoland-feedback-dialog .feedback-rating legend { margin-bottom: 4px; }
+  .algoland-feedback-dialog .feedback-rating-tile {
+    min-height: 48px;
+    padding: 3px 2px;
+    gap: 1px;
+    font-size: 12px;
+  }
+  .algoland-feedback-dialog .feedback-face { font-size: 23px; }
+  .algoland-feedback-dialog textarea,
+  .algoland-feedback-dialog .feedback-name {
+    padding: 5px 9px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .algoland-feedback-dialog .feedback-name { min-height: 40px; }
+  .algoland-feedback-dialog textarea { min-height: 52px; }
+  .algoland-feedback-dialog .feedback-actions { gap: 6px; }
+  .algoland-feedback-dialog .feedback-actions button,
+  .algoland-feedback-dialog .feedback-success button { min-height: 44px; font-size: 14px; }
+}

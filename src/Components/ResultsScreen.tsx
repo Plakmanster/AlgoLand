@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import type { AvatarId } from "./AvatarCard";
 import { downloadCertificate, awardFor, avatarNames } from "./achievementCertificate";
 import "./ResultsScreen.css";
+import FeedbackDialog from "./FeedbackDialog";
 
 type Props = {
   score: number | null;
@@ -99,6 +100,7 @@ export default function ResultsScreen({ score, studentName, avatarId, completedA
         </div>
         <div className="awards-actions">
           {score === null ? <button className="awards-button awards-gold" onClick={onQuiz}>⚔ Πάμε στις δοκιμασίες →</button> : <><button className="awards-button awards-gold" onClick={save} disabled={busy}>{busy ? "Δημιουργία…" : "📜 Λήψη διπλώματος PDF"}</button><button className="awards-button" onClick={onQuiz}>↻ Νέα δοκιμασία</button></>}
+          <FeedbackDialog />
         </div>
         {error && <p className="awards-error" role="alert">{error}</p>}
       </section>

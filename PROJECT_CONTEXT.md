@@ -15,9 +15,9 @@ AlgoLand is a Greek-language, colorful, story-driven environment for learning al
 
 - Historical recovery point: v8.2.0 (`fd3daf9`), previously deployed to Vercel.
 - Previous stable baseline: v8.6.0 (27/11/2026). Includes mobile orientation improvements, Puzzle Luna and redesigned courtyard gates.
-- Current version: **v8.7.0**. Audio integration, visual refinements, cleanup and branding. Verify the Git tag and remote before marking the release published.
+- Current version: **v8.8.0**. Feedback Update; v8.7.0 remains the previous stable audio and branding baseline. Verify the Git tag and remote before marking the release published.
 - v13 cleanup completed on the user's Windows machine on 05/12/2026: 19 unused files removed, Framer Motion uninstalled, production build passed. A verified backup was retained outside the project.
-- v14: favicon, HTML metadata and documentation. Keep both package manifests at version 8.7.0 without restoring removed dependencies.
+- v14: favicon, HTML metadata and documentation. Keep both package manifests at version 8.8.0 without restoring removed dependencies.
 
 ## 3. Current student flow and state
 
@@ -57,7 +57,7 @@ The active courtyard gate artwork and masks are in `src/assets/`; room backgroun
 
 ## 6. Branding and project hygiene
 
-The favicon is a simplified purple shield and golden crown inspired by the existing achievements hall crest. HTML uses `lang="el"` and the title `AlgoLand – Το Κάστρο των Αλγορίθμων`. The npm package identifier stays `learn-algorithms-junior` for compatibility; the version is `8.7.0`.
+The favicon is a simplified purple shield and golden crown inspired by the existing achievements hall crest. HTML uses `lang="el"` and the title `AlgoLand – Το Κάστρο των Αλγορίθμων`. The npm package identifier stays `learn-algorithms-junior` for compatibility; the version is `8.8.0`.
 
 Keep `package.json` and `package-lock.json` synchronized. Do not reintroduce Framer Motion, the removed old soundtrack files, unused template assets or retired components. Do not commit `node_modules`, `dist`, local backups, ZIP distributions or secrets.
 
@@ -72,3 +72,10 @@ Keep `package.json` and `package-lock.json` synchronized. Do not reintroduce Fra
 ## 8. Future work (not implemented or approved for this release)
 
 Persistent learning progress, further accessibility and pedagogical evaluation, expanded learning activities. No new features are required for v8.7.0; prioritize stability and final testing.
+
+## Feedback Update (v8.8.0)
+
+- `FeedbackDialog.tsx`, `FeedbackDialog.css`, `feedbackTransport.ts` and `ResultsScreen.tsx` implement adult pilot feedback from the achievements room.
+- Rating 1–5 is required; name/pseudonym and both comment fields are optional. No automatic student profile or score transmission. Formspree receives the submitted fields.
+- User verified delivery with and without a name on desktop and Android; mobile testing via Tailscale.
+- Before child use, review privacy and data handling. Next priorities: accessibility and multilingual support.
